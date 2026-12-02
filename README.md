@@ -28,3 +28,8 @@ Encourages LLM to write out its chain-of-thought. For use with non-thinking or l
 npx skills add https://github.com/chakornk/skills --skill breakdown
 ```
 
+## No Reward Hack
+Mitigates low-effort task completion.
+```sh
+npx skills add https://github.com/chakornk/skills --skill no-reward-hack
+```
