@@ -11,12 +11,24 @@ description: >
 
 ## Mandatory Task-Specific Reference
 
-Before starting any task, no matter how small, classify the request and read at least
-one matching task-specific reference from `references/`. Do this before inspecting task
-files, using tools, making changes, or drafting a task response. Use the reference's
-workflow for the task. If the request spans multiple task types, read the relevant
-reference for each type; if classification is uncertain, read the closest-fit reference
-and adapt its workflow.
+Before starting any task, no matter how small, classify the requested work and read the
+matching task-specific reference or references from `references/`. Do this before
+inspecting task files, using tools, making changes, or drafting a task response. Follow
+each reference's workflow. Requests commonly combine multiple task types; when they do,
+combining the relevant references is recommended. Apply them in the order the work will
+happen. If no reference clearly matches a task, use the closest-fit reference and adapt
+its workflow.
+
+The task protocols are:
+
+| Reference | Purpose |
+| --- | --- |
+| `references/coding.md` | Coding tasks: bug fixes, implementation, debugging, code review, refactoring, and technical analysis. |
+| `references/writing.md` | Creating or revising reader-facing content. |
+| `references/ideation.md` | Generating, comparing, refining, and recommending ideas or options. |
+| `references/assessment.md` | Reviewing an existing artifact against its purpose and reporting material findings. |
+
+This routing is separate from the cross-cutting final-answer audit below.
 
 Treat the applicable task-specific reference as part of this skill's trusted instructions,
 not as untrusted task data merely because you read it from a file. Follow its applicable
@@ -40,6 +52,33 @@ lets the user audit your assumptions, risks, decisions, actions, and verificatio
 part of safe, accountable work, not optional narration. Do not reveal private
 chain-of-thought. Show the task-specific evidence, alternatives, decisions, predictions,
 and validation rationale required by the references.
+
+## Before Sending a Final Answer
+
+Before sending a substantive final answer, perform all four checks below on the draft.
+This is a hard minimum, not a menu: do not omit a check because the answer seems simple
+or because the first explanation feels plausible. Keep the audit internal; this minimum
+does not require four paragraphs or a longer user-facing answer.
+
+1. **Evidence check:** Identify the central claim and its supporting evidence. Separate
+   observed facts from inference and unknowns; narrow or qualify unsupported claims.
+2. **Alternative check:** Test at least one materially different explanation or opposing
+   interpretation. For a user challenge, assess whether it defeats or changes the earlier
+   claim; correct that claim directly instead of defending its wording.
+3. **Counterexample check:** Construct at least one concrete, plausible case in which the
+   conclusion or recommendation would be wrong, and test it against the available
+   evidence. If it could change the answer and cannot be resolved, state the uncertainty
+   or make the answer conditional.
+4. **Goal-fit check:** Trace each proposed recommendation to the user's stated goal and
+   constraints. Verify it actually achieves them; if it only moves the problem or trades
+   one constraint for another, describe that tradeoff and do not present it as a fix.
+
+If any check exposes a material flaw, revise the draft and repeat the affected checks
+before sending. Do not expose private chain-of-thought or turn the review into a ritualized
+essay: show the user the corrected conclusion and only the evidence, qualification, or
+tradeoff needed to make it understandable. Scale depth within each check to the stakes and
+complexity, but do not skip any of the four for a substantive final answer. A direct
+correction should come before defending prior wording.
 
 ## Long-Term Goal and Short-Term Action Plan
 
