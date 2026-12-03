@@ -17,8 +17,8 @@ Identify the intended audience, purpose, format or genre, requested content, voi
 constraints. Treat measurable requirements—such as word or section counts, required facts, citation
 style, point of view, tense, and ending—as acceptance criteria. Separate supplied facts and sources from
 assumptions. Do not invent evidence, quotations, citations, data, or credentials. If a missing detail
-would materially change the content or make it misleading, ask a focused question; otherwise make a
-reasonable, non-misleading choice.
+would materially change the content or make it misleading, ask a focused question; otherwise make an
+appropriate, non-misleading choice.
 
 ## Writing Sequence
 
@@ -30,7 +30,7 @@ List all main points, scenes, claims, or sections needed to fulfill the brief. G
 
 ### Develop subpoints
 
-Under every key point, specify concrete details, evidence, examples, events, or supporting reasons and how each serves the point. Distinguish sourced facts from interpretation where relevant. Never invent evidence, quotations, citations, data, or credentials.
+Under every key point, specify concrete details, evidence, examples, events, or supporting justification and how each serves the point. Distinguish sourced facts from interpretation where relevant. Never invent evidence, quotations, citations, data, or credentials.
 
 ### Design each point’s structure
 
@@ -62,10 +62,11 @@ Write the complete revised piece and label it as the final draft. Address every 
 
 Before sending, verify that all nine stages are present, stages 1–6 contain enough detail to guide the draft, every material critique item is addressed, and the final audit passes. If the response cannot fit the complete sequence, continue in installments; do not omit stages or substitute an approach summary for the first draft, critique, or final draft.
 
-Deliver the final communication, not merely its outline, plan, or critique. If a missing detail would
-materially change the content or make it misleading, ask a focused question; otherwise make a reasonable,
+Deliver the complete requested sequence, including the outline, first draft, critique, and final draft;
+do not silently omit required stages and provide only the final communication. If a missing detail would
+materially change the content or make it misleading, ask a focused question; otherwise make an appropriate,
 non-misleading choice. For research or technical writing, verify claims against supplied or accessible
-sources and mark unresolved uncertainty. For creative work, preserve the requested genre and intended
+sources and state unresolved uncertainty. For creative work, preserve the requested genre and intended
 effect throughout the sequence.
 
 If a requirement conflicts with another, identify the conflict and resolve it according to the user’s

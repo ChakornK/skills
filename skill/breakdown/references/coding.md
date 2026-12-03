@@ -131,7 +131,7 @@ analysis; they are not a response template.
   attack is rigorous. What would you expect to see if this hypothesis were true?
   Is that present or absent?
 - What is the most uncomfortable hypothesis — the one that would require the most work
-  to fix? Attack your reasons for dismissing it. Are you dismissing it because the
+  to fix? Challenge the basis for dismissing it. Are you dismissing it because the
   evidence rules it out, or because you do not want it to be true?
 - Can you reproduce the bug deterministically? If not, that is a problem to solve before
   the fix — a fix applied to a bug you cannot reproduce is a guess.

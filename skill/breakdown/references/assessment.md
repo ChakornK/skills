@@ -17,7 +17,7 @@ independently of this review protocol.
    intent, causes, or requirements without support.
 3. **Identify material findings.** Look for defects, contradictions, unsupported claims,
    omissions, risks, and strengths relevant to the review contract. For each potential
-   issue, check the strongest reasonable interpretation under which it is acceptable;
+   issue, check the strongest plausible interpretation under which it is acceptable;
    report it only if the evidence still supports a material concern.
 4. **Test impact and remedy.** Explain the concrete consequence and severity in context.
    Recommend a change only if it addresses the finding; distinguish a real fix from a
