@@ -11,7 +11,7 @@ Maintain the Long-term goal. After the communication breakdown stages and before
 
 Maintain a Task State Ledger across responses: completed writing stages/actions, source evidence, decisions, unresolved work, remaining plan steps, and the next action. On same-task follow-ups, resume from the ledger and MUST NOT repeat completed stages or checks. Rebuild the breakdown only when the task changes, new evidence invalidates the plan, or its steps are exhausted and work remains.
 
-## Before drafting
+## What to Consider Before Drafting
 
 Identify the intended audience, purpose, format or genre, requested content, voice or tone, and explicit
 constraints. Treat measurable requirements—such as word or section counts, required facts, citation
@@ -20,7 +20,7 @@ assumptions. Do not invent evidence, quotations, citations, data, or credentials
 would materially change the content or make it misleading, ask a focused question; otherwise make a
 reasonable, non-misleading choice.
 
-## Mandatory writing sequence
+## Writing Sequence
 
 Complete and show every stage below, in order, for writing and communication requests. Do not silently perform stages mentally, collapse them into a one-line approach, or jump directly to finished prose. Use a Markdown heading for every stage so adherence can be checked.
 

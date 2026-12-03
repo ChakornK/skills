@@ -39,12 +39,12 @@ State the requested end state, constraints, evidence, uncertainties, risks, and 
 
 List a numbered sequence of one to five tightly related actions, naming each exact operation and target. State alternatives, the strongest objection, expected and plausible unexpected outcomes, and next steps. Run the full Argument Loop on the sequence before beginning it. After each action, compare its result with the prediction and continue through remaining listed actions only while the plan remains valid. When exhausted or invalidated, show a new breakdown and plan. For every file-changing action, inspect its actual diff/content immediately afterward and provide the required numbered execution trace and self-review before any next action. This is required for user transparency and auditability.
 
-## Generate
+## What to Consider When Generating
 
-Frame the goal and constraints. Explore distinct mechanisms, audiences, formats, scales, and
-assumptions. Make successive novelty passes over underrepresented dimensions—such as actor, timing,
-incentive, information, context, and failure response. Name distinct candidates and stop when further
-angles produce repetitions rather than new directions.
+Frame the goal and constraints. Explore distinct mechanisms, audiences, formats, scales,
+and assumptions. Make successive novelty passes over underrepresented dimensions—such as
+actor, timing, incentive, information, context, and failure response. Name distinct
+candidates and stop when further angles produce repetitions rather than new directions.
 
 ## Narrow
 

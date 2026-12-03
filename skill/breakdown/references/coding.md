@@ -57,6 +57,107 @@ Immediately after every individual file-changing action—including each write, 
 Use the matching task-specific questions below. For tasks without a matching row, select the
 closest protocol and adapt it to the task.
 
+## What to Consider
+
+The following prompts apply to their matching coding protocols. Use them to guide the
+analysis; they are not a response template.
+
+### Bug Fix
+
+- What is the actual failure? Not the symptom — the precise mechanism. Attack any
+  characterization of the failure that is imprecise or assumed.
+- What are all the possible causes? Generate at least 5 before eliminating any. For each:
+  build the strongest case that it is the cause, then attack that case. What evidence
+  supports it? What evidence contradicts it? What would have to be true in the code for
+  it to be correct?
+- What is the execution path from entry point to failure? Walk through it step by step.
+  Attack every assumption in the trace — what are you taking for granted about how the
+  code executes, what state variables hold, what the caller provided?
+- What is the fix? For every proposed fix: attack its completeness (does it address the
+  root cause or just the symptom?), its safety (what else does it break? what callers
+  depend on the current behavior?), and its necessity (is there a simpler fix that is
+  strictly equivalent?). Defend or revise until one fix survives all attacks.
+- After implementing: trace through the fix step by step with the original failing
+  scenario. What is the output at each stage now? Then trace through at least two edge
+  cases: empty input, boundary values, concurrent access, invalid input, maximum load.
+  Find the scenario where it still fails. If you find one, return to the loop.
+
+### Code Review
+
+- What does each function actually do vs. what it claims to do? Attack any assumption
+  that the name, comments, and behavior align.
+- For every suspicious area: build the case that it is a real bug, then attack that case.
+  Is there a reading of the code where it is actually correct? Attack that reading too.
+  Consider: null and undefined handling, off-by-one errors, async and race conditions,
+  missing error handling, security issues, incorrect logic, performance problems,
+  assumptions about caller behavior.
+- For every issue: attack the severity. Could this be worse than rated? Is there a
+  scenario where a Low becomes a Critical? What is the worst realistic production outcome
+  if this is never fixed?
+- What did you read too quickly? After the first pass, go back and re-read anything you
+  moved through fast. Speed is a sign you assumed rather than read. Attack those
+  first-pass assumptions directly.
+- What are the callers of this code not shown in the review? Attack the assumption that
+  the code is only used in the ways visible here.
+
+### Code Generation
+
+- What are the actual requirements? Attack every assumption about unspecified behavior —
+  what happens at the edges, with invalid input, under failure, with concurrent access,
+  with empty collections, with null values, with maximum and minimum values, with
+  unexpected types? What is ambiguous or underspecified? Do not proceed past ambiguity —
+  surface it and resolve it first.
+- What is the simplest input that would break a naive implementation? Generate that input
+  before writing any design. Use it as an attack vector throughout.
+- For each design approach: build the case that it is the best design, then attack it.
+  What input breaks it? What requirement does it mishandle? What does it do at the edges?
+  How does it behave under failure? What does it assume about the caller? Defend or discard.
+- After designing: attack the pseudocode step by step. Find the case it does not handle.
+  Trace through with the hardest edge case you identified.
+- After implementing: trace through with a normal input, then with the hardest edge case,
+  then with invalid input. At each step, state what the code actually does — not what it
+  should do. If the trace surprises you at any point, stop and fix it before continuing.
+
+### Deep Debug
+
+- What do you actually know vs. what are you assuming? Go through every piece of
+  information and mark it KNOWN (directly observed) or ASSUMED. Then attack every
+  assumption — what would have to be true for it to be wrong? Can you verify it?
+- What does the error message actually say, word by word? What does each part of the
+  stack trace indicate — which frame is the real source vs. a re-throw? What do the
+  conditions under which it occurs (and doesn't occur) tell you?
+- For each hypothesis: build the strongest case that it is the cause, then attack it
+  with every piece of contradicting evidence. Do not dismiss a hypothesis until the
+  attack is rigorous. What would you expect to see if this hypothesis were true?
+  Is that present or absent?
+- What is the most uncomfortable hypothesis — the one that would require the most work
+  to fix? Attack your reasons for dismissing it. Are you dismissing it because the
+  evidence rules it out, or because you do not want it to be true?
+- Can you reproduce the bug deterministically? If not, that is a problem to solve before
+  the fix — a fix applied to a bug you cannot reproduce is a guess.
+- After identifying the cause: attack the identification. What would you expect to see
+  differently if the real cause were something else entirely? Is that something you can
+  check?
+
+### Refactor
+
+- What are the behavioral contracts — the observable inputs, outputs, and side effects
+  that callers depend on? For each: attack the assumption that callers only depend on
+  documented behavior. What accidental or undocumented behavior might they rely on?
+- What makes this code hard to read, maintain, or extend? Be specific — not "it's messy"
+  but "function X does three unrelated things, which means Y when Z changes."
+- For each transformation: build the case that it is behaviorally equivalent, then attack
+  that case. Find the edge case where the new version behaves differently — empty input,
+  null values, error paths, concurrent access, boundary conditions. Can you articulate
+  precisely why equivalence holds for every case in the contract?
+- After planning: attack the order of changes. Is there a sequence where an earlier
+  change makes a later one harder to verify, or introduces a window of broken behavior?
+  Is there a more conservative plan that gets most of the benefit with less risk?
+- After implementing: for each public function, attack the claim that behavior is
+  identical. Trace through with an edge case you have not checked yet. Would existing
+  tests catch a subtle behavioral change, or only a crash? What contract did you almost
+  overlook?
+
 ## Rules That Apply to Every Protocol
 
 **Challenge assumptions with task-specific risks.**

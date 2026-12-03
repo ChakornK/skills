@@ -7,7 +7,7 @@ protocols in `coding.md`. Use `writing.md` when the primary task is to write or 
 content. The assistant's own final-answer audit is defined in `SKILL.md` and applies
 independently of this review protocol.
 
-## Review workflow
+## Assessment Workflow
 
 1. **Establish the review contract.** Identify the artifact, the user's question, intended
    audience or use, and any stated criteria or constraints. If criteria are absent, use
@@ -28,7 +28,7 @@ independently of this review protocol.
    limits of scope. Do not rewrite the artifact unless asked; offer only the amount of
    explanation needed to support the review.
 
-## Finding quality check
+## What to Argue About
 
 Before sending, verify that each finding:
 
