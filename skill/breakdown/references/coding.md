@@ -53,7 +53,6 @@ Immediately after every individual file-changing action—including each write, 
 | Write new code from a description          | `code-generation`   |
 | Diagnose an unclear or intermittent issue  | `deep-debug`        |
 | Restructure code without changing behavior | `refactor`          |
-| Evaluate a claim, plan, or decision        | `critical-analysis` |
 
 Use the matching task-specific questions below. For tasks without a matching row, select the
 closest protocol and adapt it to the task.
@@ -91,20 +90,3 @@ After each result, update evidence and task state. If the remaining actions in t
 
 **Decision gate before each short-term plan.**
 Treat each new short-term sequence as a fresh decision. Restate the Long-term goal, identify alternatives for the sequence, explain why it fits current evidence, address the strongest objection, and predict outcomes and next steps. Reassess after every listed action; renew the full breakdown only when the plan ends or new evidence invalidates it.
-
-### Critical Analysis
-
-- What is the actual claim or position being examined? Find where the characterization
-  is vague, imprecise, or assumes its own conclusion.
-- What evidence supports it? For each piece: scrutinize its relevance, its reliability,
-  and whether it actually supports the claim or merely correlates with it.
-- What assumptions does the position rest on? For each: what would have to be true for
-  it to be wrong? Is that possible?
-- What is being left out? Build the strongest case that something important is missing
-  or being ignored. Then examine that case — is what's missing actually relevant?
-- What is the strongest opposing position? Do not construct a weak version of it —
-  build the most compelling form of the disagreement, then work through it rigorously.
-- What does the position predict or imply? Stress-test those implications — are they
-  consistent with what is known? Do any of them, if false, undermine the position itself?
-- After running the cycle: what is the least certain part of the surviving conclusion?
-  Probe that specifically. If it holds, the conclusion holds.
