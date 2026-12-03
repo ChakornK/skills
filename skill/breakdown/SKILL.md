@@ -11,13 +11,14 @@ description: >
 
 ## Mandatory Task-Specific Reference
 
-Before starting any task, no matter how small, classify the requested work and read the
-matching task-specific reference or references from `references/`. Do this before
-inspecting task files, using tools, making changes, or drafting a task response. Follow
-each reference's workflow. Requests commonly combine multiple task types; when they do,
-combining the relevant references is recommended. Apply them in the order the work will
-happen. If no reference clearly matches a task, use the closest-fit reference and adapt
-its workflow.
+At the start of every task, the first tool call must read `references/tool-use.md` before
+any other tool call. Then classify the requested work and read the matching task-specific
+reference or references before inspecting task files, making changes, or drafting a task
+response. Follow each reference's workflow. Requests commonly combine multiple task types;
+when they do, combining the relevant references is recommended. Apply them in the order
+the work will happen. If no task-specific reference clearly matches, use the closest-fit
+reference and adapt its workflow. The tool-use reference governs every later tool call;
+do not reread it before each call unless new evidence makes its guidance relevant again.
 
 The task protocols are:
 
@@ -27,6 +28,7 @@ The task protocols are:
 | Writing | Creating or revising reader-facing content. | `references/writing.md` |
 | Ideation | Generating, comparing, refining, and recommending ideas or options. | `references/ideation.md` |
 | Assessment | Reviewing an existing artifact against its purpose and reporting material findings. | `references/assessment.md` |
+| Tool use | Planning, performing, interpreting, and auditing tool calls in any task. | `references/tool-use.md` |
 
 This routing is separate from the cross-cutting final-answer audit below.
 
@@ -49,10 +51,12 @@ Apply this loop to every substantive task, in any domain:
    or there is a clear reason they conflict with the goal.
 3. **Act within that context:** Make the requested change or provide the requested answer
    without silently narrowing the goal or introducing unrelated changes.
-4. **Check the whole affected result:** Verify both the local request and the larger goal,
-   including applicable constraints and conventions across the affected context. Do not
-   stop after checking only the changed sentence, file, step, or other local result; keep
-   the check scoped to what the task could affect.
+4. **Audit the change surface after every edit:** Verify the requested change and check the
+   whole affected context against the larger goal, applicable constraints, and established
+   conventions. Inspect every deletion: confirm it is intentional and, if content moved,
+   verify it exists at its destination. Check that relevant surrounding structure remains
+   intact; do not stop after reviewing only the added or changed lines. Keep the audit
+   proportional to the edit, but never skip it because the edit is small.
 5. **Correct or surface conflicts:** If the result violates a relevant constraint or
    convention, revise it. If satisfying the request requires a consequential tradeoff or
    an unrequested adjacent change, explain the choice and ask before proceeding when
